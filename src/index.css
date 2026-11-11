@@ -1,0 +1,5 @@
+html { scroll-padding-top: 72px; background: #0F1024; }
+body { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
