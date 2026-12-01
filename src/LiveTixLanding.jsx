@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import {
   Search, ShieldCheck, Zap, QrCode, RotateCcw, Headphones, FileCheck2, Ticket,
-  TrendingUp, Wallet, ScanLine, Users, Menu, X, ChevronDown, Star,
+  TrendingUp, Wallet, ScanLine, Users, Menu, X, ChevronDown, Star, Download,
 } from "lucide-react";
 import logo from "./logo.png";
 
 /* ---------- data ---------- */
 const rp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+const APP_DOWNLOAD_URL = "https://github.com/Yohnzz/LiveTix-FE/releases/download/v2.2.2/app-armeabi-v7a-release.apk";
 
 const COPY = {
   penonton: {
@@ -141,6 +142,9 @@ export default function LiveTixLanding() {
             <div className="row">
               <a href={role === "penonton" ? "#konser" : "#daftar"} className="btn pri">{t.cta}</a>
               <a href="#fitur" className="btn ghost">Lihat cara kerjanya</a>
+              <a href={APP_DOWNLOAD_URL} className="btn ghost download" download="livetix-app-armeabi-v7a-release.apk">
+                <Download size={18} aria-hidden="true" /> Download Aplikasi
+              </a>
             </div>
           </div>
 
@@ -337,6 +341,7 @@ const css = `
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.download{gap:8px}
 .btn:active{transform:translateY(1px)}
 .btn.sm{padding:8px 16px;font-size:14px}
 .pri{background:linear-gradient(120deg,var(--vi),var(--bl));color:#fff}
@@ -359,6 +364,7 @@ const css = `
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:64px}
+.hero>div{min-width:0}
 .hero h1{font-size:clamp(36px,5.4vw,62px);font-weight:800;margin:28px 0 20px;max-width:15ch}
 .seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--raise)}
 .seg button{font:500 14px 'Onest',sans-serif;color:var(--mu);background:none;border:0;padding:9px 16px;border-radius:9px;cursor:pointer}
@@ -366,7 +372,7 @@ const css = `
 
 /* ticket */
 .tk-wrap{display:flex;justify-content:center}
-.tk{width:310px;color:#17183A;transform:rotate(3deg)}
+.tk{width:100%;max-width:310px;color:#17183A;transform:rotate(3deg)}
 .tk-main,.tk-stub{background:#F1EEFF;padding:24px}
 .tk-main{border-radius:18px 18px 0 0}
 .tk-stub{border-radius:0 0 18px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:#4B4D7A}
@@ -500,5 +506,6 @@ details p{color:var(--mu);margin-top:12px;max-width:60ch}
   .links .m-only{margin-top:8px;justify-content:center}
   .cons{grid-template-columns:1fr}
   .cta>div{padding:32px 24px}
+  .hero .row .btn{width:100%}
 }
 `;
