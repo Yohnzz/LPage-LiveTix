@@ -8,6 +8,8 @@ import logo from "./logo.png";
 /* ---------- data ---------- */
 const rp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
 const APP_DOWNLOAD_URL = "https://github.com/Yohnzz/LiveTix-FE/releases/download/v2.2.2/app-armeabi-v7a-release.apk";
+const PARTNER_WHATSAPP_URL = "https://wa.me/6282335640458";
+const INSTAGRAM_URL = "https://www.instagram.com/live.tixx";
 
 const COPY = {
   penonton: {
@@ -301,7 +303,7 @@ export default function LiveTixLanding() {
           <div className="c2">
             <h2 className="h2">Punya acara musik?</h2>
             <p>Jadi mitra resmi dan jual tiketmu lewat LiveTix. Tim kami membantu dari verifikasi sampai hari pertunjukan.</p>
-            <a href="#" className="btn amb">Hubungi tim mitra</a>
+            <a href={PARTNER_WHATSAPP_URL} className="btn amb" target="_blank" rel="noopener noreferrer">Hubungi tim mitra</a>
           </div>
         </section>
       </main>
@@ -314,7 +316,7 @@ export default function LiveTixLanding() {
           </div>
           <div><h4>Produk</h4><a href="#konser">Cari konser</a><a href="#produser">Untuk produser</a><a href="#biaya">Biaya</a></div>
           <div><h4>Bantuan</h4><a href="#faq">FAQ</a><a href="#">Kebijakan refund</a><a href="#">Hubungi kami</a></div>
-          <div><h4>Perusahaan</h4><a href="#">Tentang kami</a><a href="#">Syarat dan ketentuan</a><a href="#">Kebijakan privasi</a></div>
+          <div><h4>Perusahaan</h4><a href="#">Tentang kami</a><a href="#">Syarat dan ketentuan</a><a href="#">Kebijakan privasi</a><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a></div>
         </div>
         <p className="w copy">© 2026 LiveTix Indonesia. Semua hak dilindungi.</p>
       </footer>
